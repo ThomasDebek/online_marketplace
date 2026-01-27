@@ -65,3 +65,5 @@ end
 gem "devise", "~> 5.0"
 
 gem "faker", "~> 3.6"
+
+gem "tailwindcss-rails", "~> 4.4"
