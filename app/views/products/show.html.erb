@@ -1,10 +1,17 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, @product.title %>
 
-<%= render @product %>
+<div class="bg-slate-900 p-6 rounded-lg shadow mb-4">
+  <h1 class="text-2xl font-bold mb-2"><%= @product.title %></h1>
 
-<div>
-  <%= link_to "Edit this product", edit_product_path(@product) %> |
-  <%= link_to "Back to products", products_path %>
+  <p class="mb-2"><strong>Description:</strong> <%= @product.description %></p>
+  <p class="mb-1"><strong>Price:</strong> <%= @product.price %></p>
+  <p class="mb-1"><strong>Stock:</strong> <%= @product.stock %></p>
+  <p class="mb-1"><strong>Category:</strong> <%= @product.category %></p>
+  <p class="mb-2"><strong>Owner:</strong> <%= @product.user.email %></p>
 
-  <%= button_to "Destroy this product", @product, method: :delete %>
+  <div class="flex space-x-2 mt-4">
+    <%= link_to "Edit", edit_product_path(@product), class: "px-3 py-1 bg-green-600 text-white rounded hover:bg-green-500" %>
+    <%= link_to "Back to products", products_path, class: "px-3 py-1 bg-gray-600 text-white rounded hover:bg-gray-500" %>
+    <%= button_to "Destroy", @product, method: :delete, data: { confirm: "Are you sure?" }, class: "px-3 py-1 bg-red-600 text-white rounded hover:bg-red-500" %>
+  </div>
 </div>

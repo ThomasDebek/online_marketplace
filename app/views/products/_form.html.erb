@@ -1,8 +1,8 @@
-<%= form_with(model: product) do |form| %>
+<%= form_with(model: product, local: true, class: "space-y-4 bg-slate-900 p-6 rounded-lg shadow") do |form| %>
   <% if product.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
-      <ul>
+    <div class="bg-red-800 text-red-200 p-4 rounded">
+      <h2 class="font-semibold mb-2"><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
+      <ul class="list-disc list-inside">
         <% product.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,36 +11,36 @@
   <% end %>
 
   <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+    <%= form.label :title, class: "block font-medium mb-1" %>
+    <%= form.text_field :title, class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.text_area :description %>
+    <%= form.label :description, class: "block font-medium mb-1" %>
+    <%= form.text_area :description, class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.label :price, style: "display: block" %>
-    <%= form.select :price, options_for_select((1..100).step(5).to_a, product.price), prompt: "Select Price" %>
+    <%= form.label :price, class: "block font-medium mb-1" %>
+    <%= form.select :price, options_for_select((1..100).step(5).to_a, product.price), prompt: "Select Price", class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.label :stock, style: "display: block" %>
-    <%= form.select :stock, options_for_select((1..20).to_a, product.stock), prompt: "Select Stock" %>
+    <%= form.label :stock, class: "block font-medium mb-1" %>
+    <%= form.select :stock, options_for_select((1..20).to_a, product.stock), prompt: "Select Stock", class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.label :category, style: "display: block" %>
-    <%= form.select :category, options_for_select(["Electronics", "Furniture", "Clothing", "Books", "Toys"], product.category), prompt: "Select Category" %>
+    <%= form.label :category, class: "block font-medium mb-1" %>
+    <%= form.select :category, options_for_select(["Electronics", "Furniture", "Clothing", "Books", "Toys"], product.category), prompt: "Select Category", class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.label :user_id, "Owner", style: "display: block" %>
-    <%= form.collection_select :user_id, User.all, :id, :email, prompt: "Select Owner" %>
+    <%= form.label :user_id, "Owner", class: "block font-medium mb-1" %>
+    <%= form.collection_select :user_id, User.all, :id, :email, prompt: "Select Owner", class: "w-full p-2 rounded bg-gray-700 text-white" %>
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit class: "px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-500" %>
   </div>
 <% end %>
