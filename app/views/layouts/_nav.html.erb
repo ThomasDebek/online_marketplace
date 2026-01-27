@@ -2,6 +2,7 @@
   <a class="navbar-brand" href="<%= root_path %>">Marketplace</a>
 
   <div class="collapse navbar-collapse">
+    <!-- Lewa strona: linki i scope/category -->
     <ul class="navbar-nav mr-auto">
       <li class="nav-item">
         <%= link_to "Products", products_path, class: "nav-link" %>
@@ -9,8 +10,33 @@
       <li class="nav-item">
         <%= link_to "Orders", orders_path, class: "nav-link" %>
       </li>
+
+      <!-- Scope’y -->
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="scopeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Scopes
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="scopeDropdown">
+          <li><%= link_to "All", products_path, class: "dropdown-item" %></li>
+          <li><%= link_to "Available", products_path(scope: "available"), class: "dropdown-item" %></li>
+          <li><%= link_to "Expensive", products_path(scope: "expensive"), class: "dropdown-item" %></li>
+        </ul>
+      </li>
+
+      <!-- Kategorie -->
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Categories
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+          <% ["Electronics", "Furniture", "Clothing", "Books", "Toys"].each do |cat| %>
+            <li><%= link_to cat, products_path(category: cat), class: "dropdown-item" %></li>
+          <% end %>
+        </ul>
+      </li>
     </ul>
 
+    <!-- Prawa strona: logowanie / użytkownik -->
     <ul class="navbar-nav ml-auto">
       <% if user_signed_in? %>
         <li class="nav-item">

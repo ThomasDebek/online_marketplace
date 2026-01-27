@@ -4,6 +4,20 @@ class ProductsController < ApplicationController
   # GET /products or /products.json
   def index
     @products = Product.all
+
+    if params[:scope].present?
+      case params[:scope]
+      when "available"
+        @products = @products.available
+      when "expensive"
+        @products = @products.expensive
+      end
+    end
+
+    # Filtr kategorii
+    if params[:category].present?
+      @products = @products.by_category(params[:category])
+    end
   end
 
   # GET /products/1 or /products/1.json
