@@ -2,7 +2,6 @@
   <% if product.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
-
       <ul>
         <% product.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -18,27 +17,27 @@
 
   <div>
     <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+    <%= form.text_area :description %>
   </div>
 
   <div>
     <%= form.label :price, style: "display: block" %>
-    <%= form.text_field :price %>
+    <%= form.select :price, options_for_select((1..100).step(5).to_a, product.price), prompt: "Select Price" %>
   </div>
 
   <div>
     <%= form.label :stock, style: "display: block" %>
-    <%= form.number_field :stock %>
+    <%= form.select :stock, options_for_select((1..20).to_a, product.stock), prompt: "Select Stock" %>
   </div>
 
   <div>
     <%= form.label :category, style: "display: block" %>
-    <%= form.text_field :category %>
+    <%= form.select :category, options_for_select(["Electronics", "Furniture", "Clothing", "Books", "Toys"], product.category), prompt: "Select Category" %>
   </div>
 
   <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
+    <%= form.label :user_id, "Owner", style: "display: block" %>
+    <%= form.collection_select :user_id, User.all, :id, :email, prompt: "Select Owner" %>
   </div>
 
   <div>
