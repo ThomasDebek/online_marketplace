@@ -23,13 +23,13 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="bg-slate-800 text-gray-100 min-h-screen">
+
   <%= render "layouts/nav" %>
 
-  <div class="container mt-4">
-
-
+  <main class="max-w-7xl mx-auto px-5 pt-24">
     <%= yield %>
-  </div>
+  </main>
+
   </body>
 </html>

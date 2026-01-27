@@ -1,58 +1,59 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light p-3">
-  <a class="navbar-brand" href="<%= root_path %>">Marketplace</a>
+<nav class="bg-gray-900 text-gray-100 shadow-md fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
 
-  <div class="collapse navbar-collapse">
-    <!-- Lewa strona: linki i scope/category -->
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item">
-        <%= link_to "Products", products_path, class: "nav-link" %>
-      </li>
-      <li class="nav-item">
-        <%= link_to "Orders", orders_path, class: "nav-link" %>
-      </li>
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <%= link_to "Marketplace", root_path, class: "text-2xl font-bold text-white hover:text-indigo-400" %>
+      </div>
 
-      <!-- Scope’y -->
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="scopeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          Scopes
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="scopeDropdown">
-          <li><%= link_to "All", products_path, class: "dropdown-item" %></li>
-          <li><%= link_to "Available", products_path(scope: "available"), class: "dropdown-item" %></li>
-          <li><%= link_to "Expensive", products_path(scope: "expensive"), class: "dropdown-item" %></li>
-        </ul>
-      </li>
+      <!-- Lewa strona: linki + dropdowny -->
+      <div class="flex items-center space-x-4">
+        <%= link_to "Products", products_path, class: "px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600 hover:text-white" %>
+        <%= link_to "Orders", orders_path, class: "px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600 hover:text-white" %>
 
-      <!-- Kategorie -->
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          Categories
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
-          <% ["Electronics", "Furniture", "Clothing", "Books", "Toys"].each do |cat| %>
-            <li><%= link_to cat, products_path(category: cat), class: "dropdown-item" %></li>
-          <% end %>
-        </ul>
-      </li>
-    </ul>
+        <!-- Scopes Dropdown -->
+        <div class="relative group">
+          <button class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600 hover:text-white flex items-center">
+            Scopes
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-40 bg-gray-800 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <%= link_to "All", products_path, class: "block px-4 py-2 text-sm hover:bg-indigo-600 hover:text-white rounded-md" %>
+            <%= link_to "Available", products_path(scope: "available"), class: "block px-4 py-2 text-sm hover:bg-indigo-600 hover:text-white rounded-md" %>
+            <%= link_to "Expensive", products_path(scope: "expensive"), class: "block px-4 py-2 text-sm hover:bg-indigo-600 hover:text-white rounded-md" %>
+          </div>
+        </div>
 
-    <!-- Prawa strona: logowanie / użytkownik -->
-    <ul class="navbar-nav ml-auto">
-      <% if user_signed_in? %>
-        <li class="nav-item">
-          <span class="nav-link">Hello, <%= current_user.email %></span>
-        </li>
-        <li class="nav-item">
-          <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "nav-link" %>
-        </li>
-      <% else %>
-        <li class="nav-item">
-          <%= link_to "Sign Up", new_user_registration_path, class: "nav-link" %>
-        </li>
-        <li class="nav-item">
-          <%= link_to "Login", new_user_session_path, class: "nav-link" %>
-        </li>
-      <% end %>
-    </ul>
+        <!-- Categories Dropdown -->
+        <div class="relative group">
+          <button class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-600 hover:text-white flex items-center">
+            Categories
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-40 bg-gray-800 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <% ["Electronics", "Furniture", "Clothing", "Books", "Toys"].each do |cat| %>
+              <%= link_to cat, products_path(category: cat), class: "block px-4 py-2 text-sm hover:bg-indigo-600 hover:text-white rounded-md" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prawa strona: logowanie / użytkownik -->
+      <div class="flex items-center space-x-4">
+        <% if user_signed_in? %>
+          <span class="px-3 py-2 text-sm font-medium">Hello, <%= current_user.email %></span>
+          <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "px-3 py-2 rounded-md bg-red-600 text-white text-sm font-medium hover:bg-red-500" %>
+        <% else %>
+          <%= link_to "Sign Up", new_user_registration_path, class: "px-3 py-2 rounded-md bg-green-600 text-white text-sm font-medium hover:bg-green-500" %>
+          <%= link_to "Login", new_user_session_path, class: "px-3 py-2 rounded-md bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500" %>
+        <% end %>
+      </div>
+
+    </div>
   </div>
 </nav>
