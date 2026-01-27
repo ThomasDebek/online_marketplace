@@ -6,10 +6,19 @@ Product.destroy_all
 User.destroy_all
 puts "Database cleaned!"
 
-# Tworzymy użytkowników
-puts "Creating users..."
-users = []
-5.times do
+# Tworzymy konkretnego użytkownika Dave
+puts "Creating Dave..."
+dave = User.create!(
+  email: "dave@gmail.com",
+  password: "secret",
+  password_confirmation: "secret"
+)
+puts "Created User: #{dave.email} (password: secret)"
+
+# Tworzymy pozostałych użytkowników Fakerem
+puts "Creating other users..."
+users = [dave]
+4.times do
   user = User.create!(
     email: Faker::Internet.unique.email,
     password: "password",

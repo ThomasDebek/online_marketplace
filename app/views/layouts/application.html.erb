@@ -26,15 +26,11 @@
   <%= render "layouts/nav" %>
 
   <div class="container mt-4">
-    <% if notice %>
-      <p class="alert alert-info"><%= notice %></p>
-    <% end %>
-    <% if alert %>
-      <p class="alert alert-danger"><%= alert %></p>
+    <% flash.each do |key, message| %>
+      <div class="alert <%= key == 'notice' ? 'alert-info' : 'alert-danger' %>"><%= message %></div>
     <% end %>
 
     <%= yield %>
   </div>
-
   </body>
 </html>
